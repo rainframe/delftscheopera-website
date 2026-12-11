@@ -1,5 +1,8 @@
 name: Hidde Marsman
-group: bestuur
+group: organisatie
+boardRole:
+  nl: Algemeen lid
+  en: General board member
 role:
   nl: Productie
   en: Production

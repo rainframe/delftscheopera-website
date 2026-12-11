@@ -204,7 +204,7 @@ collections:
   - name: mensen
     label: Mensen
     label_singular: Persoon
-    description: Comité van Aanbeveling, Raad van Toezicht, bestuur en artistiek team.
+    description: Comité van Aanbeveling, Raad van Toezicht, organisatie (bestuur en team) en artistiek team.
     folder: src/content/mensen
     extension: yml
     format: yaml
@@ -231,7 +231,7 @@ collections:
         label: Groep
         widget: select
         options:
-          - { label: Bestuur, value: bestuur }
+          - { label: Organisatie (bestuur en team), value: organisatie }
           - { label: Raad van Toezicht, value: raad-van-toezicht }
           - { label: Comité van Aanbeveling, value: comite-van-aanbeveling }
           - { label: Artistiek team, value: artistiek-team }
@@ -240,6 +240,17 @@ collections:
         widget: object
         fields:
           - { name: nl, label: Nederlands, widget: string }
+          - { name: en, label: Engels, widget: string, required: false }
+      - name: boardRole
+        label: Functie in het statutaire bestuur
+        widget: object
+        required: false
+        collapsed: true
+        hint: >-
+          Alleen voor bestuursleden zoals ingeschreven bij de KvK (voorzitter, secretaris, penningmeester,
+          algemeen lid). Wie dit invult, staat als bestuurder op de ANBI-pagina; laat leeg voor teamleden.
+        fields:
+          - { name: nl, label: Nederlands, widget: string, required: false }
           - { name: en, label: Engels, widget: string, required: false }
       - name: email
         label: E-mailadres
@@ -252,14 +263,14 @@ collections:
         widget: image
         required: false
         hint: >-
-          Staand formaat. Alleen bestuursleden staan met foto op de site; zonder foto verschijnen hun
+          Staand formaat. Alleen de organisatie staat met foto op de site; zonder foto verschijnen de
           initialen.
       - name: bio
         label: Korte biografie
         widget: object
         required: false
         collapsed: true
-        hint: Alleen voor het artistiek team; staat op de homepage bij de muzikale leiding.
+        hint: Alleen voor het artistiek team; staat op de pagina Community Opera 2028.
         fields:
           - name: nl
             label: Nederlands
@@ -373,6 +384,7 @@ collections:
               - { name: linkUrl, label: Adres van de link, widget: string, type: url, i18n: duplicate }
               - { name: image, label: Foto, widget: image, i18n: duplicate }
               - { name: imageAlt, label: Beschrijving van de foto, widget: string, i18n: true }
+              - { name: imageCredit, label: Fotograaf, widget: string, required: false, i18n: duplicate }
           - name: support
             label: Oproep onderaan (Steun ons)
             widget: object
@@ -393,11 +405,12 @@ collections:
         i18n: true
         fields:
           - *seo
-          - name: team
-            label: Muzikale leiding
+          - name: direction
+            label: Regie
             widget: object
             i18n: true
-            fields:
+            required: false
+            fields: &peopleBlockFields
               - { name: title, label: Titel, widget: string, i18n: true }
               - { name: text, label: Tekst, widget: text, i18n: true }
               - name: people
@@ -411,6 +424,16 @@ collections:
                 hint: Met functie en korte biografie, zoals ingevuld onder Mensen.
               - { name: image, label: Foto, widget: image, i18n: duplicate }
               - { name: imageAlt, label: Beschrijving van de foto, widget: string, i18n: true }
+              - name: imageCredit
+                label: Fotograaf
+                widget: string
+                required: false
+                i18n: duplicate
+          - name: team
+            label: Muzikale leiding
+            widget: object
+            i18n: true
+            fields: *peopleBlockFields
 
       - name: nieuws
         label: Nieuwspagina
@@ -469,7 +492,7 @@ collections:
             i18n: true
           - { name: supervisoryTitle, label: Kop boven de Raad van Toezicht, widget: string, i18n: true }
           - { name: supervisoryText, label: Tekst over de Raad van Toezicht, widget: text, i18n: true }
-          - { name: boardTitle, label: Kop boven het bestuur, widget: string, i18n: true }
+          - { name: boardTitle, label: Kop boven de organisatie (bestuur en team), widget: string, i18n: true }
           - { name: infoTitle, label: Kop boven de algemene gegevens, widget: string, i18n: true }
 
       - name: contact
@@ -480,7 +503,7 @@ collections:
           - *seo
           - { name: title, label: Titel, widget: string, i18n: true }
           - { name: intro, label: Introductie, widget: string, i18n: true }
-          - { name: boardTitle, label: Kop boven het bestuur, widget: string, i18n: true }
+          - { name: boardTitle, label: Kop boven de organisatie (bestuur en team), widget: string, i18n: true }
 
       - name: steunen
         label: Steunen & samenwerken

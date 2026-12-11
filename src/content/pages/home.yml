@@ -1,7 +1,7 @@
 nl:
   seo:
     title: Delftsche Opera
-    description: In 2028 maakt de Delftsche Opera een community opera, samen met de mensen in Delft en met het studentenorkest en -koor Krashna Musika.
+    description: In 2028 maakt de Delftsche Opera een community opera in, met en voor Delft, samen met de mensen in de stad.
   banner:
     title: Community Opera 2028
     subtitle: In, met en voor Delft
@@ -22,22 +22,23 @@ nl:
   intro:
     title: Samen opera maken
     text: |-
-      In 2028 staat een heel bijzonder project op het programma: een **community opera**. Zoals de naam al zegt, maken we die opera niet alleen vóór de mensen in Delft, maar vooral sámen met hen. Het orkest en koor van Krashna Musika vormen daarbij het muzikale hart.
+      In 2028 maken we een **community opera**: een opera in, met en voor Delft. Zoals de naam al zegt, maken we die niet alleen vóór de mensen in Delft, maar vooral sámen met hen.
+
+      In Delft leven de binnenstad, de wijken en de universiteit vaak naast elkaar, zonder elkaar echt te ontmoeten. Door maandenlang samen aan één voorstelling te werken, brengen we die werelden bij elkaar. Zo komt opera dichtbij, ook voor mensen die er zelden mee in aanraking komen.
   news:
     title: Nieuws
     moreLabel: Al het nieuws
   krashna:
     title: Krashna Musika
     text: |-
-      De muziek komt van Krashna Musika, hét studentenorkest en -koor uit Delft. In 2023 won Krashna Musika de verkiezing _Het Leukste Studentenorkest van Nederland_ van het AVROTROS-programma De Klassieken op NPO Klassiek.
+      Het koor en orkest van de Community Opera komen van Krashna Musika, het studentenmuziekgezelschap uit Delft. Onder leiding van professionele dirigenten brengen de studenten er groot symfonisch en koorrepertoire op hoog niveau.
 
       Sinds 1994 maakt de Delftsche Opera grootse producties met Krashna Musika, zoals de speciaal gecomponeerde opera _François Guyon_ (1996), Bizets _Carmen_ (2012) en de _Carmina Burana_ (2023). [Bekijk onze eerdere projecten](/projecten/).
-
-      In 2028 bestaat Krashna Musika zestig jaar. Voor de vereniging is de Community Opera daarmee ook het lustrumproject.
     linkLabel: Naar de website van Krashna Musika
     linkUrl: https://www.krashna.nl
-    image: /src/assets/uploads/krashna-leukste-studentenorkest.jpg
-    imageAlt: Krashna Musika na afloop van een concert, met het beeldmerk van Het Leukste Studentenorkest van Nederland
+    image: /src/assets/uploads/concertgebouw-lustrum.jpg
+    imageAlt: Koor en orkest op het podium van het Concertgebouw in Amsterdam
+    imageCredit: Eduardus Lee
   support:
     title: Steun ons!
     subtitle: Help de Community Opera mogelijk te maken
@@ -47,7 +48,7 @@ nl:
 en:
   seo:
     title: Delftsche Opera
-    description: In 2028 Delftsche Opera is creating a community opera, together with the people of Delft and Krashna Musika, the student orchestra and choir of Delft.
+    description: In 2028 Delftsche Opera is creating a community opera in, with and for Delft, together with the people of the city.
   banner:
     title: Community Opera 2028
     subtitle: In, with and for Delft
@@ -68,22 +69,23 @@ en:
   intro:
     title: Making opera together
     text: |-
-      In 2028 a very special project is on the programme: a **community opera**. As the name suggests, we are not just making this opera for the people of Delft, but above all together with them. The orchestra and choir of Krashna Musika form its musical heart.
+      In 2028 we are making a **community opera**: an opera in, with and for Delft. As the name suggests, we are not just making it for the people of Delft, but above all together with them.
+
+      In Delft, the city centre, the neighbourhoods and the university often exist side by side without really meeting. By working on one production together for months, we bring those worlds together. That brings opera close to home, including for people who rarely encounter it.
   news:
     title: News
     moreLabel: All news
   krashna:
     title: Krashna Musika
     text: |-
-      The music comes from Krashna Musika, the student orchestra and choir of Delft. In 2023 Krashna Musika won the public vote for _Het Leukste Studentenorkest van Nederland_ (the most fun student orchestra in the Netherlands), organised by the AVROTROS programme De Klassieken on NPO Klassiek.
+      The choir and orchestra of the Community Opera come from Krashna Musika, the student music society of Delft. Led by professional conductors, the students perform large-scale symphonic and choral repertoire at a high level.
 
       Since 1994, Delftsche Opera has created large-scale productions with Krashna Musika, such as the specially composed opera _François Guyon_ (1996), Bizet's _Carmen_ (2012) and _Carmina Burana_ (2023). [See our earlier projects](/en/projects/).
-
-      In 2028 Krashna Musika turns sixty, which makes the Community Opera the association's anniversary (lustrum) project as well.
     linkLabel: Visit the Krashna Musika website
     linkUrl: https://www.krashna.nl
-    image: /src/assets/uploads/krashna-leukste-studentenorkest.jpg
-    imageAlt: Krashna Musika after a concert, with the logo of Het Leukste Studentenorkest van Nederland
+    image: /src/assets/uploads/concertgebouw-lustrum.jpg
+    imageAlt: Choir and orchestra on the stage of the Concertgebouw in Amsterdam
+    imageCredit: Eduardus Lee
   support:
     title: Support us!
     subtitle: Help make the Community Opera happen

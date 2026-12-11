@@ -1,5 +1,8 @@
 name: Rein Lakerveld
-group: bestuur
+group: organisatie
+boardRole:
+  nl: Penningmeester
+  en: Treasurer
 role:
   nl: Penningmeester
   en: Treasurer

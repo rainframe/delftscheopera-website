@@ -1,7 +1,7 @@
 ---
 /**
  * Pagina over de Community Opera 2028. De banner, de intro en het blok over Krashna Musika delen
- * hun tekst met de homepage (home.yml); de muzikale leiding staat alleen hier.
+ * hun tekst met de homepage (home.yml); de regie en de muzikale leiding staan alleen hier.
  */
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -10,6 +10,7 @@ import CommunityIntro from '@/components/CommunityIntro.astro';
 import KrashnaBlock from '@/components/KrashnaBlock.astro';
 import CurtainFrame from '@/components/CurtainFrame.astro';
 import { alternatesFor, type Locale } from '@/i18n/routes';
+import { t } from '@/i18n/ui';
 import { getPage, localized, md, resolvePeople } from '@/lib/content';
 
 interface Props {
@@ -19,7 +20,15 @@ interface Props {
 const { locale } = Astro.props;
 const home = await getPage('home', locale);
 const page = await getPage('communityOpera', locale);
-const team = await resolvePeople(page.team.people);
+// Regie (optioneel, foto links) en muzikale leiding (foto rechts), elk met namen, functies en bio's.
+const blocks = await Promise.all(
+  [
+    page.direction && { id: 'direction', mirrored: true, ...page.direction },
+    { id: 'team', mirrored: false, ...page.team },
+  ]
+    .filter((block) => !!block)
+    .map(async (block) => ({ ...block, members: await resolvePeople(block.people) })),
+);
 ---
 
 <BaseLayout
@@ -42,36 +51,51 @@ const team = await resolvePeople(page.team.people);
 
   <CommunityIntro title={home.intro.title} text={home.intro.text} />
 
-  <section class="team" aria-labelledby="team-title">
-    <div class="team__text">
-      <h2 id="team-title" class="team__title">
-        {page.team.title}
-      </h2>
-      <p class="team__intro">{page.team.text}</p>
-      <ul class="team__list" role="list">
-        {team.map((person) => {
-          const bio = localized(person.data.bio, locale);
-          return (
-            <li>
-              <h3>{person.data.name}</h3>
-              <p class="team__role">{localized(person.data.role, locale)}</p>
-              {bio && <div class="team__bio" set:html={md(bio)} />}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-    <CurtainFrame sides="left" tone="navy" curtainWidth="30%" class="team__media">
-      <Image
-        src={page.team.image}
-        alt={page.team.imageAlt}
-        widths={[480, 720, 1000, 1400]}
-        sizes="(min-width: 48rem) 45vw, 100vw"
-      />
-    </CurtainFrame>
-  </section>
+  {blocks.map((block) => (
+    <section
+      class:list={['team', { 'team--mirrored': block.mirrored }]}
+      aria-labelledby={`${block.id}-title`}
+    >
+      <div class="team__text">
+        <h2 id={`${block.id}-title`} class="team__title">
+          {block.title}
+        </h2>
+        <p class="team__intro">{block.text}</p>
+        <ul class="team__list" role="list">
+          {block.members.map((person) => {
+            const bio = localized(person.data.bio, locale);
+            return (
+              <li>
+                <h3>{person.data.name}</h3>
+                <p class="team__role">{localized(person.data.role, locale)}</p>
+                {bio && <div class="team__bio" set:html={md(bio)} />}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <CurtainFrame
+        sides={block.mirrored ? 'right' : 'left'}
+        tone="navy"
+        curtainWidth="30%"
+        class="team__media"
+      >
+        <Image
+          src={block.image}
+          alt={block.imageAlt}
+          widths={[480, 720, 1000, 1400]}
+          sizes="(min-width: 48rem) 45vw, 100vw"
+        />
+        {block.imageCredit && (
+          <p class="team__credit">
+            {t(locale, 'photo.credit')}: {block.imageCredit}
+          </p>
+        )}
+      </CurtainFrame>
+    </section>
+  ))}
 
-  <KrashnaBlock {...home.krashna} />
+  <KrashnaBlock locale={locale} {...home.krashna} />
 </BaseLayout>
 
 <style>
@@ -82,6 +106,17 @@ const team = await resolvePeople(page.team.people);
     align-items: center;
     gap: clamp(2rem, 5vw, 5rem);
     padding-top: var(--space-section);
+  }
+
+  /* Regie: gespiegeld, de foto loopt door tot de linkerrand met een gordijn rechts. */
+  .team--mirrored {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+
+  .team--mirrored .team__text {
+    order: 2;
+    padding-left: 0;
+    padding-right: var(--gutter);
   }
 
   .team__title {
@@ -128,6 +163,25 @@ const team = await resolvePeople(page.team.people);
     height: clamp(22rem, 36vw, 34rem);
   }
 
+  /* Naam van de fotograaf, onderin aan de kant zonder gordijn. */
+  .team__credit {
+    position: absolute;
+    z-index: 3;
+    right: 0.5rem;
+    bottom: 0.55rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 2px;
+    background: rgb(0 0 0 / 0.45);
+    color: var(--white);
+    font-size: var(--fs-tiny);
+    line-height: 1.2;
+  }
+
+  .team--mirrored .team__credit {
+    right: auto;
+    left: 0.5rem;
+  }
+
   @media (max-width: 48rem) {
     .team {
       grid-template-columns: minmax(0, 1fr);
@@ -141,6 +195,20 @@ const team = await resolvePeople(page.team.people);
       height: auto;
       aspect-ratio: 4 / 3;
       margin-left: var(--gutter);
+    }
+
+    .team--mirrored {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team--mirrored .team__text {
+      order: 0;
+      padding-left: var(--gutter);
+    }
+
+    .team--mirrored :global(.team__media) {
+      margin-left: 0;
+      margin-right: var(--gutter);
     }
   }
 </style>

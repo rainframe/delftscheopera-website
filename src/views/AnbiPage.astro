@@ -12,7 +12,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const page = await getPage('anbi', locale);
-const board = await getPeople('bestuur');
+// Alleen het statutaire bestuur (zoals bij de KvK ingeschreven), met de functie in dat bestuur.
+const board = (await getPeople('organisatie')).filter((person) => person.data.boardRole);
 ---
 
 <BaseLayout
@@ -43,7 +44,7 @@ const board = await getPeople('bestuur');
       <ul class="anbi__board" role="list">
         {board.map((person) => (
           <li>
-            <strong>{localized(person.data.role, locale)}</strong>: {person.data.name}
+            <strong>{localized(person.data.boardRole, locale)}</strong>: {person.data.name}
           </li>
         ))}
       </ul>

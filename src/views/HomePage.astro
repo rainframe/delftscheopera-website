@@ -59,7 +59,7 @@ const posts = (await getPosts(locale)).slice(0, 3);
     </section>
   )}
 
-  <KrashnaBlock {...page.krashna} />
+  <KrashnaBlock locale={locale} {...page.krashna} />
 
   <Hero
     title={page.support.title}

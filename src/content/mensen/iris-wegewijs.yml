@@ -1,5 +1,8 @@
 name: Iris Wegewijs
-group: bestuur
+group: organisatie
+boardRole:
+  nl: Secretaris
+  en: Secretary
 role:
   nl: Secretaris
   en: Secretary
