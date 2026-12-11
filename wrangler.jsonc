@@ -19,6 +19,10 @@
   // via *.workers.dev.
   "workers_dev": false,
   "preview_urls": false,
+  // Cloudflare bouwt pull requests en andere branches dan main met `npx wrangler preview`. Dat
+  // commando werkt alleen als dit blok bestaat; leeg is genoeg, de rest van de instellingen geldt ook
+  // voor de previews.
+  "previews": {},
   // Een logregel per verzoek, te zien onder Observability in het dashboard. Gratis tot 200.000
   // regels per dag; Cloudflare bewaart ze 3 dagen.
   "observability": {
