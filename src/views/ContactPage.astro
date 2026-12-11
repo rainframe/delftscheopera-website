@@ -14,7 +14,7 @@ interface Props {
 const { locale } = Astro.props;
 const page = await getPage('contact', locale);
 const settings = await getSettings();
-const board = await getPeople('bestuur');
+const board = await getPeople('organisatie');
 ---
 
 <BaseLayout

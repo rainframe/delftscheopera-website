@@ -12,7 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const page = await getPage('organisatie', locale);
-const board = await getPeople('bestuur');
+const board = await getPeople('organisatie');
 
 // Het Comité van Aanbeveling en de Raad van Toezicht staan als namenlijst (zonder foto's) boven het
 // bestuur; een groep zonder leden wordt overgeslagen.

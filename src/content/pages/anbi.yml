@@ -3,26 +3,26 @@ nl:
     title: ANBI
     description: Informatie over de ANBI-status van Stichting Delftsche Opera Compagnie.
   title: ANBI
-  status: '**Stichting Delftsche Opera Compagnie is (nog) geen ANBI.** We werken toe naar de ANBI-status. Deze pagina wordt aangevuld zodra we aan alle wettelijke en administratieve eisen voldoen.'
-  text: Een ANBI (algemeen nut beogende instelling) maakt onder meer haar doelstelling, beleidsplan, bestuurssamenstelling, beloningsbeleid, activiteiten en financiële verantwoording openbaar. Hieronder staat wat we nu al kunnen delen.
+  status: '**Stichting Delftsche Opera Compagnie is (nog) geen ANBI.** We vragen bij de Belastingdienst de ANBI-status aan, ook als culturele ANBI. Op deze pagina staan de gegevens die een ANBI moet publiceren.'
+  text: Een ANBI (algemeen nut beogende instelling) maakt haar doelstelling, beleidsplan, bestuurssamenstelling, beloningsbeleid, activiteiten en financiële verantwoording openbaar. Het beloningsbeleid, het activiteitenverslag en de financiële verantwoording staan in het standaardformulier van de Belastingdienst hieronder.
   goalTitle: Doelstelling
-  goal: De stichting heeft als doel grootschalige projecten te organiseren voor het Delftse studentenmuziekgezelschap Krashna Musika, zoals opera's en grote symfonische concerten.
+  goal: 'De stichting brengt opera en muziektheater naar een breed Delfts publiek, en betrekt studenten en bewoners van kansarme wijken daar actief bij. Zij beoogt het algemeen nut en heeft geen winstoogmerk. Zij maakt opera toegankelijk voor mensen die er zelden mee in aanraking komen, en geeft jonge musici podiumervaring op professioneel niveau.'
   documentsTitle: Documenten
   documents:
-    - title: Beleidsplan
-    - title: Beloningsbeleid
-    - title: Jaarverslag
+    - title: Beleidsplan 2026–2029
+    - title: Standaardformulier publicatieplicht 2025 (beloningsbeleid, activiteitenverslag en financiële verantwoording)
+      url: /documenten/anbi-standaardformulier-2025.pdf
 en:
   seo:
     title: ANBI
     description: Information about the ANBI (Dutch charity) status of Stichting Delftsche Opera Compagnie.
   title: ANBI
-  status: '**Stichting Delftsche Opera Compagnie is not (yet) an ANBI.** We are working towards ANBI status (a Dutch registered charity). This page will be completed once we meet all legal and administrative requirements.'
-  text: An ANBI (a Dutch public benefit organisation) publishes, among other things, its aims, policy plan, board composition, remuneration policy, activities and financial statements. Below is what we can already share.
+  status: '**Stichting Delftsche Opera Compagnie is not (yet) an ANBI.** We are applying to the Dutch Tax Administration for ANBI status (a Dutch registered charity), including the status of cultural ANBI. This page contains the information an ANBI must publish.'
+  text: An ANBI (a Dutch public benefit organisation) publishes its aims, policy plan, board composition, remuneration policy, activities and financial statements. The remuneration policy, activity report and financial statements are in the Tax Administration's standard form below (in Dutch).
   goalTitle: Aim
-  goal: The foundation's aim is to organise large-scale projects for Krashna Musika, the student music society of Delft, such as operas and large symphonic concerts.
+  goal: 'The foundation brings opera and music theatre to a broad audience in Delft, and actively involves students and residents of disadvantaged neighbourhoods. It serves the public benefit and has no profit motive. It makes opera accessible to people who rarely encounter it, and gives young musicians stage experience at a professional level.'
   documentsTitle: Documents
   documents:
-    - title: Policy plan
-    - title: Remuneration policy
-    - title: Annual report
+    - title: Policy plan 2026–2029 (in Dutch)
+    - title: Standard publication form 2025 (remuneration policy, activity report and financial statements, in Dutch)
+      url: /documenten/anbi-standaardformulier-2025.pdf

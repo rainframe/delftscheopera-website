@@ -2,6 +2,13 @@ nl:
   seo:
     title: Community Opera 2028
     description: In 2028 maakt de Delftsche Opera een community opera in, met en voor Delft, met de muziek van het studentenorkest en -koor Krashna Musika.
+  direction:
+    title: Regie
+    text: De Community Opera 2028 wordt geregisseerd door Boudewijn Ruigrok. Samen met Delftenaren en de studenten van Krashna Musika maakt hij een opera in, met en voor Delft.
+    people:
+      - boudewijn-ruigrok
+    image: /src/assets/uploads/boudewijn-ruigrok-satyagraha.jpg
+    imageAlt: Boudewijn Ruigrok zingt op het podium in Satyagraha, met een danser op de voorgrond en musici op de achtergrond
   team:
     title: Muzikale leiding
     text: Koor en orkest van Krashna Musika staan onder leiding van twee vaste dirigenten. Met hen brengen de studenten groot symfonisch repertoire op hoog niveau ten gehore. Ook bij de Community Opera zijn zij betrokken.
@@ -14,6 +21,13 @@ en:
   seo:
     title: Community Opera 2028
     description: In 2028 Delftsche Opera is creating a community opera in, with and for Delft, with music by Krashna Musika, the student orchestra and choir of Delft.
+  direction:
+    title: Direction
+    text: The Community Opera 2028 is directed by Boudewijn Ruigrok. Together with local residents and the students of Krashna Musika, he is creating an opera in, with and for Delft.
+    people:
+      - boudewijn-ruigrok
+    image: /src/assets/uploads/boudewijn-ruigrok-satyagraha.jpg
+    imageAlt: Boudewijn Ruigrok singing on stage in Satyagraha, with a dancer in the foreground and musicians in the background
   team:
     title: Musical direction
     text: Krashna Musika's choir and orchestra are led by two permanent conductors. Together with them, the students perform large-scale symphonic repertoire at a high level. Both are also involved in the Community Opera.

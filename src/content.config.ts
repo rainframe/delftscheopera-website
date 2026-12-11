@@ -76,8 +76,10 @@ const mensen = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      group: z.enum(['bestuur', 'raad-van-toezicht', 'comite-van-aanbeveling', 'artistiek-team']),
+      group: z.enum(['organisatie', 'raad-van-toezicht', 'comite-van-aanbeveling', 'artistiek-team']),
       role: localized,
+      /** Functie in het statutaire bestuur; alleen wie deze heeft, staat als bestuurder op de ANBI-pagina. */
+      boardRole: localized.optional(),
       email: z.email().optional(),
       photo: image().optional(),
       bio: z.object({ nl: z.string().optional(), en: z.string().optional() }).optional(),
@@ -184,14 +186,17 @@ const home = defineCollection({
 const communityOpera = defineCollection({
   loader: glob({ pattern: 'community-opera.yml', base: './src/content/pages' }),
   schema: ({ image }) => {
+    const peopleBlock = z.object({
+      title: z.string(),
+      text: z.string(),
+      people: z.array(reference('mensen')),
+      ...pictureFields(image),
+      imageCredit: z.string().optional(),
+    });
     const schema = z.object({
       seo,
-      team: z.object({
-        title: z.string(),
-        text: z.string(),
-        people: z.array(reference('mensen')),
-        ...pictureFields(image),
-      }),
+      direction: peopleBlock.optional(),
+      team: peopleBlock,
     });
     return localizedPage(schema);
   },

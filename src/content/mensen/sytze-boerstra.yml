@@ -1,5 +1,8 @@
 name: Sytze Boerstra
-group: bestuur
+group: organisatie
+boardRole:
+  nl: Voorzitter
+  en: Chair
 role:
   nl: Voorzitter
   en: Chair
