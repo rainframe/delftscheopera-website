@@ -170,6 +170,7 @@ const home = defineCollection({
         linkLabel: z.string(),
         linkUrl: z.url(),
         ...pictureFields(image),
+        imageCredit: z.string().optional(),
       }),
       support: z.object({
         title: z.string(),

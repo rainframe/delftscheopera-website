@@ -384,6 +384,7 @@ collections:
               - { name: linkUrl, label: Adres van de link, widget: string, type: url, i18n: duplicate }
               - { name: image, label: Foto, widget: image, i18n: duplicate }
               - { name: imageAlt, label: Beschrijving van de foto, widget: string, i18n: true }
+              - { name: imageCredit, label: Fotograaf, widget: string, required: false, i18n: duplicate }
           - name: support
             label: Oproep onderaan (Steun ons)
             widget: object
